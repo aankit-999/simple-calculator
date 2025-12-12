@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Calculator</title>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <form>
+                <input type="text" class="display" id="display" disabled>
+                <div class="container1">
+                <input type="button" value="AC" onclick="display.value=''" >
+                <input type="button" value="DE" onclick="display.value = display.value.slice(0,-1)">
+                <input type="button" value="." onclick="display.value+='.'">
+                <input type="button" value="/" onclick="display.value+='/'">
+                </div>
+
+                <div class="container2">
+                <input type="button" value="7" onclick="display.value+='7'">
+                <input type="button" value="8" onclick="display.value+='8'">
+                <input type="button" value="9" onclick="display.value+='9'">
+                <input type="button" value="×" onclick="display.value+='*'">
+                </div>
+
+                <div class="container3">
+                <input type="button" value="4" onclick="display.value+='4'">
+                <input type="button" value="5" onclick="display.value+='5'">
+                <input type="button" value="6" onclick="display.value+='6'">
+                <input type="button" value="-" onclick="display.value+='-'">
+                </div>
+
+                <div class="container4">
+                <input type="button" value="1" onclick="display.value+='1'">
+                <input type="button" value="2" onclick="display.value+='2'">
+                <input type="button" value="3" onclick="display.value+='3'">
+                <input type="button" value="+" onclick="display.value+='+'">
+                </div>
+
+                <div class="container5">
+                <input type="button" value="00" onclick="display.value+='00'">
+                <input type="button" value="0" onclick="display.value+='0'">
+                <input type="button" value="=" class="equalBtn" onclick="display.value=eval(display.value)">
+                </div>
+            </form>
+        </div>
+       
+   
+    </div>
+    <div id="btnContainer">
+     <button id="colorChange"onclick="colorChange()" >
+            Click for dark mode
+    </button>
+    </div>
+    <script>
+        function colorChange(){
+            let container=document.querySelector(".container");
+            let btn=document.getElementById("colorChange");
+            let btnText=btn.innerText;
+            if(btnText==="Click for light mode"){
+                btn.innerText="Click for dark mode";
+                document.body.style.backgroundColor="white";
+                container.style.backgroundColor="white";
+            }
+            else{
+                btn.innerText="Click for light mode";
+                document.body.style.backgroundColor="black";
+                container.style.backgroundColor="black";
+            }
+        }
+    </script>
+</body>
+</html> 
